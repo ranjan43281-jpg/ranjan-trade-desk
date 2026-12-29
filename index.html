@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RANJAN TRADE DESK — Indian Swing Trading Hub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 640px) { .hide-xs { display: none; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- Top Brand Header -->
+  <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-900/40 shrink-0 font-extrabold text-lg tracking-tight">
+            RT
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-none">
+                RANJAN <span class="text-emerald-400">TRADE DESK</span>
+              </h1>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                NSE Swing Hub
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-0.5 hidden sm:block">
+              Ranjan's Personal Indian Market Command Center — Top 10 Support, Top 10 Breakout, News &amp; R:R Game
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="liveSyncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            Sample Preview
+          </span>
+          <button id="refreshLiveBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition">
+            ↻ Refresh Live
+          </button>
+          <button id="openCsvModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12L8 8m4-4l4 4" />
+            </svg>
+            Upload Daily CSV
+          </button>
+          <button id="resetDemoBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+            Reset Demo
+          </button>
+        </div>
+      </div>
+
+      <!-- Market Pulse Ticker Strip (Auto-updates from data/market_data.json when hosted) -->
+      <div id="marketPulseStrip" class="mt-3 pt-2.5 border-t border-slate-800/90 flex items-center gap-2.5 overflow-x-auto scrollbar-thin pb-0.5 text-[11px]">
+        <span class="shrink-0 font-bold text-slate-400 uppercase tracking-wider text-[10px]">28–29 Dec Pulse:</span>
+        <div class="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 tabular-nums">
+          <span class="text-slate-400">NIFTY 50</span>
+          <span class="font-bold text-white">25,390.65</span>
+          <span class="text-emerald-400 font-semibold">+0.44%</span>
+        </div>
+        <div class="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 tabular-nums">
+          <span class="text-slate-400">SENSEX</span>
+          <span class="font-bold text-white">82,519.50</span>
+          <span class="text-emerald-400 font-semibold">+0.41%</span>
+        </div>
+        <div class="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 tabular-nums">
+          <span class="text-slate-400">GIFT NIFTY</span>
+          <span class="font-bold text-white">25,426</span>
+          <span class="text-emerald-400 font-semibold">+49.5 pts</span>
+        </div>
+        <div class="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 tabular-nums">
+          <span class="text-slate-400">USD/INR</span>
+          <span class="font-bold text-white">93.50</span>
+          <span class="text-rose-400 font-semibold">-0.60%</span>
+        </div>
+        <div class="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 tabular-nums">
+          <span class="text-slate-400">MCX GOLD</span>
+          <span class="font-bold text-white">₹1,24,931</span>
+          <span class="text-rose-400 font-semibold">-0.33%</span>
+        </div>
+        <div class="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 tabular-nums">
+          <span class="text-slate-400">BRENT</span>
+          <span class="font-bold text-white">$88.60</span>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 mt-2.5 overflow-x-auto scrollbar-thin pb-0.5" aria-label="Primary Tabs">
+        <button data-tab="scanner" type="button" class="nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-emerald-600 text-white">
+          Top 10 Support &amp; Breakout
+        </button>
+        <button data-tab="news" type="button" class="nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:bg-slate-800">
+          Market News Desk
+        </button>
+        <button data-tab="risk" type="button" class="nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:bg-slate-800">
+          Risk-Reward Game &amp; Calc
+        </button>
+        <button data-tab="journal" type="button" class="nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:bg-slate-800 flex items-center gap-1.5">
+          Watchlist &amp; Journal
+          <span id="watchCountBadge" class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-700 text-slate-200">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+
+    <!-- ==================== TAB 1: TOP 10 SUPPORT & TOP 10 BREAKOUT ==================== -->
+    <section id="tab-scanner" class="tab-section space-y-5 fade-in">
+
+      <!-- Demo Disclaimer Banner -->
+      <div id="demoBanner" class="rounded-xl bg-amber-50 border border-amber-200 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-950">
+        <div class="flex items-start gap-2">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-200 text-amber-900 shrink-0 mt-0.5">SAMPLE DATA</span>
+          <p>
+            Stock rows abhi <strong>demo preview</strong> hain (preview mein live NSE feed direct connect nahi hota). Daily real NSE stocks dekhne ke liye shaam 3:45 PM par Chartink CSV export karke <strong>Upload Daily CSV</strong> dabayein.
+          </p>
+        </div>
+        <button id="toggleChartinkRulesBtn" type="button" class="shrink-0 self-start sm:self-center px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold transition">
+          Chartink Free Rules
+        </button>
+      </div>
+
+      <!-- Collapsible Chartink Quick Rules -->
+      <div id="chartinkRulesBox" class="hidden bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3 fade-in">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">Free Daily Chartink Scan Queries (₹25 Cr+ Liquidity)</h3>
+          <button id="downloadCsvTemplateBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800">Download CSV Template</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+          <div class="rounded-lg border border-indigo-200 bg-indigo-50/40 p-3 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-indigo-900">Support / Reversal Scan</span>
+              <button type="button" data-copy-id="qSupport" class="copy-rule-btn px-2 py-0.5 rounded bg-white border border-indigo-200 text-indigo-700 font-semibold hover:bg-indigo-100">Copy</button>
+            </div>
+            <pre id="qSupport" class="font-mono bg-white p-2 rounded border border-indigo-100 overflow-x-auto text-slate-700">Cash Segment (ALL):
+Close > 100
+Close * Volume > 250000000 (₹25 Cr+ Liquidity)
+Close > Open (Green Bounce Candle)
+Low <= EMA(Close, 55) * 1.02
+RSI(14) > 32 AND RSI(14) < 50
+Volume > 1.2 * SMA(Volume, 20)</pre>
+          </div>
+          <div class="rounded-lg border border-emerald-200 bg-emerald-50/40 p-3 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-emerald-900">Breakout Scan</span>
+              <button type="button" data-copy-id="qBreakout" class="copy-rule-btn px-2 py-0.5 rounded bg-white border border-emerald-200 text-emerald-700 font-semibold hover:bg-emerald-100">Copy</button>
+            </div>
+            <pre id="qBreakout" class="font-mono bg-white p-2 rounded border border-emerald-100 overflow-x-auto text-slate-700">Cash Segment (ALL):
+Close > 100
+Close * Volume > 250000000 (₹25 Cr+ Liquidity)
+Close > 1 day ago Max(20, High)
+EMA(Close, 21) > EMA(Close, 55)
+RSI(14) > 55 AND RSI(14) < 75
+Volume > 1.5 * SMA(Volume, 20)</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-xl border border-indigo-200 p-3.5 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-indigo-700">Top Support Stocks</div>
+          <div id="kpiSupCount" class="text-2xl font-extrabold text-indigo-900 mt-1 tabular-nums">10</div>
+          <div class="text-[11px] text-slate-500">Liquid dip &amp; support zone</div>
+        </div>
+        <div class="bg-white rounded-xl border border-emerald-200 p-3.5 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-emerald-700">Top Breakout Stocks</div>
+          <div id="kpiBrkCount" class="text-2xl font-extrabold text-emerald-800 mt-1 tabular-nums">10</div>
+          <div class="text-[11px] text-slate-500">Volume range breakouts</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Liquidity Floor</div>
+          <div id="kpiLiqVal" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">₹25 Cr</div>
+          <div class="text-[11px] text-emerald-600 font-medium">High-volume NSE only</div>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+          <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Nifty Key Levels</div>
+          <div class="text-base font-extrabold text-slate-900 mt-1.5 tabular-nums">25,200 – 25,600</div>
+          <div class="text-[11px] text-slate-500">Dec 29 F&amp;O Expiry Watch</div>
+        </div>
+      </div>
+
+      <!-- Filters Bar -->
+      <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+          <div>
+            <label for="searchStock" class="block text-[11px] font-semibold text-slate-600 mb-1">Search Stock / Pattern</label>
+            <input id="searchStock" type="text" placeholder="e.g. HDFCBANK, VCP, EMA..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="minTurnoverSelect" class="block text-[11px] font-semibold text-slate-600 mb-1">Min Daily Liquidity</label>
+            <select id="minTurnoverSelect" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="0">All Liquidity</option>
+              <option value="25" selected>≥ ₹25 Cr / day (Safe)</option>
+              <option value="100">≥ ₹100 Cr / day (High)</option>
+              <option value="500">≥ ₹500 Cr / day (Institutional)</option>
+            </select>
+          </div>
+          <div>
+            <label for="minVolSelect" class="block text-[11px] font-semibold text-slate-600 mb-1">Min Volume Surge</label>
+            <select id="minVolSelect" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="0" selected>Any Volume</option>
+              <option value="1.3">≥ 1.3x 20D Avg</option>
+              <option value="1.6">≥ 1.6x 20D Avg</option>
+              <option value="2.0">≥ 2.0x 20D Avg</option>
+            </select>
+          </div>
+          <div>
+            <label for="sectorSelect" class="block text-[11px] font-semibold text-slate-600 mb-1">Sector</label>
+            <select id="sectorSelect" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="ALL">All Sectors</option>
+            </select>
+          </div>
+          <div>
+            <label for="listViewSelect" class="block text-[11px] font-semibold text-slate-600 mb-1">Show Section</label>
+            <select id="listViewSelect" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="BOTH" selected>Both Lists (10 + 10)</option>
+              <option value="SUPPORT">Top 10 Support Only</option>
+              <option value="BREAKOUT">Top 10 Breakout Only</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIST 1: TOP 10 SUPPORT + LIQUIDITY -->
+      <div id="supportSection" class="bg-white rounded-xl border border-indigo-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 bg-indigo-50/80 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-xs">S10</span>
+            <div>
+              <h2 class="text-sm font-bold text-indigo-950">Top 10 Support Zone Stocks (High Liquidity)</h2>
+              <p class="text-[11px] text-indigo-800/80">1D / 1W strong support ya 21/55 EMA bounce wale liquid NSE stocks</p>
+            </div>
+          </div>
+          <span id="supBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-600 text-white tabular-nums">10 stocks</span>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 px-3">★</th>
+                <th class="py-2.5 px-3">Stock</th>
+                <th class="py-2.5 px-3">Support Setup</th>
+                <th class="py-2.5 px-3 text-right">CMP (₹)</th>
+                <th class="py-2.5 px-3 text-right">Turnover</th>
+                <th class="py-2.5 px-3 text-right">Vol</th>
+                <th class="py-2.5 px-3 text-right">Entry</th>
+                <th class="py-2.5 px-3 text-right">SL</th>
+                <th class="py-2.5 px-3 text-right">Target</th>
+                <th class="py-2.5 px-3 text-right">R:R</th>
+                <th class="py-2.5 px-3 text-right hide-xs">RSI</th>
+                <th class="py-2.5 px-3 text-center">Calc</th>
+              </tr>
+            </thead>
+            <tbody id="supportTbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- LIST 2: TOP 10 BREAKOUT + LIQUIDITY -->
+      <div id="breakoutSection" class="bg-white rounded-xl border border-emerald-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 bg-emerald-50/80 border-b border-emerald-100 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-xs">B10</span>
+            <div>
+              <h2 class="text-sm font-bold text-emerald-950">Top 10 Breakout Stocks (High Liquidity)</h2>
+              <p class="text-[11px] text-emerald-800/80">20D/50D resistance break + volume surge wale liquid NSE stocks</p>
+            </div>
+          </div>
+          <span id="brkBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-600 text-white tabular-nums">10 stocks</span>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 px-3">★</th>
+                <th class="py-2.5 px-3">Stock</th>
+                <th class="py-2.5 px-3">Breakout Setup</th>
+                <th class="py-2.5 px-3 text-right">CMP (₹)</th>
+                <th class="py-2.5 px-3 text-right">Turnover</th>
+                <th class="py-2.5 px-3 text-right">Vol</th>
+                <th class="py-2.5 px-3 text-right">Entry</th>
+                <th class="py-2.5 px-3 text-right">SL</th>
+                <th class="py-2.5 px-3 text-right">Target</th>
+                <th class="py-2.5 px-3 text-right">R:R</th>
+                <th class="py-2.5 px-3 text-right hide-xs">RSI</th>
+                <th class="py-2.5 px-3 text-center">Calc</th>
+              </tr>
+            </thead>
+            <tbody id="breakoutTbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: MARKET NEWS DESK ==================== -->
+    <section id="tab-news" class="tab-section hidden space-y-5 fade-in">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Indian Market News Desk (28–29 Dec 2026)</h2>
+          <p class="text-xs text-slate-500">Verified Indian equity, RBI, SEBI &amp; sector updates — simple Hinglish Trader Takeaway ke saath.</p>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button data-news-cat="ALL" type="button" class="news-cat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white">All</button>
+          <button data-news-cat="Market" type="button" class="news-cat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Market Pulse</button>
+          <button data-news-cat="Stocks" type="button" class="news-cat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Stocks</button>
+          <button data-news-cat="Macro" type="button" class="news-cat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Macro &amp; Policy</button>
+          <button data-news-cat="SAVED" type="button" class="news-cat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200">Saved (<span id="savedNewsCount">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: RISK-REWARD GAME & CALCULATOR ==================== -->
+    <section id="tab-risk" class="tab-section hidden space-y-5 fade-in">
+
+      <!-- Mode Switcher -->
+      <div class="bg-white rounded-xl border border-slate-200 p-2 shadow-sm inline-flex gap-1.5">
+        <button data-risk-mode="calc" type="button" class="risk-mode-btn px-4 py-2 rounded-lg text-xs font-bold transition bg-slate-900 text-white">
+          Risk-Reward Calculator
+        </button>
+        <button data-risk-mode="game" type="button" class="risk-mode-btn px-4 py-2 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-slate-100">
+          🎮 Swing R:R Survival Game (10 Rounds)
+        </button>
+      </div>
+
+      <!-- SUB-VIEW A: CALCULATOR -->
+      <div id="risk-calc-view" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Ranjan's Position Size &amp; Risk-Reward Calculator</h2>
+              <p class="text-xs text-slate-500">Entry, SL aur Target daalein—exact quantity aur Risk:Reward bar turant dikhega.</p>
+            </div>
+            <span id="calcActivePill" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div>
+              <label for="cCapital" class="block text-[11px] font-semibold text-slate-600 mb-1">Trading Capital (₹)</label>
+              <input id="cCapital" type="number" value="100000" min="1000" step="5000" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm tabular-nums focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="cRiskPct" class="block text-[11px] font-semibold text-slate-600 mb-1">Risk per Trade (%)</label>
+              <input id="cRiskPct" type="number" value="1" min="0.25" max="10" step="0.25" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm tabular-nums focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="cDirection" class="block text-[11px] font-semibold text-slate-600 mb-1">Trade Side</label>
+              <select id="cDirection" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <option value="LONG" selected>Long (Buy Swing)</option>
+                <option value="SHORT">Short (Intraday Sell)</option>
+              </select>
+            </div>
+            <div>
+              <label for="cEntry" class="block text-[11px] font-semibold text-slate-600 mb-1">Entry Price (₹)</label>
+              <input id="cEntry" type="number" value="1000" min="1" step="0.5" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm tabular-nums focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="cSL" class="block text-[11px] font-semibold text-slate-600 mb-1">Stop Loss (₹)</label>
+              <input id="cSL" type="number" value="960" min="1" step="0.5" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm tabular-nums focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            </div>
+            <div>
+              <label for="cTarget" class="block text-[11px] font-semibold text-slate-600 mb-1">Target Price (₹)</label>
+              <input id="cTarget" type="number" value="1100" min="1" step="0.5" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm tabular-nums focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div id="cAlert" class="hidden rounded-lg p-2.5 text-xs font-medium border"></div>
+
+          <!-- Visual Risk vs Reward Bar -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-[11px] font-semibold">
+              <span class="text-rose-700">Risk Zone</span>
+              <span id="cRRText" class="text-slate-900 tabular-nums">R:R 1 : 2.50</span>
+              <span class="text-emerald-700">Reward Zone</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-200">
+              <div id="barRisk" class="bg-rose-500 transition-all duration-300" style="width: 28%;"></div>
+              <div id="barReward" class="bg-emerald-500 transition-all duration-300" style="width: 72%;"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
+              <div class="text-[11px] font-semibold text-emerald-700">Exact Quantity</div>
+              <div id="oQty" class="text-2xl font-extrabold text-emerald-900 tabular-nums mt-0.5">0</div>
+              <div class="text-[10px] text-emerald-700">shares</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <div class="text-[11px] font-semibold text-slate-600">Capital Used</div>
+              <div id="oCap" class="text-lg font-bold text-slate-900 tabular-nums mt-1">₹0</div>
+              <div id="oCapPct" class="text-[10px] text-slate-500">0% of capital</div>
+            </div>
+            <div class="rounded-xl bg-rose-50 border border-rose-200 p-3">
+              <div class="text-[11px] font-semibold text-rose-700">Max Loss</div>
+              <div id="oLoss" class="text-lg font-bold text-rose-900 tabular-nums mt-1">₹0</div>
+              <div id="oSlPct" class="text-[10px] text-rose-700">0% SL gap</div>
+            </div>
+            <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3">
+              <div class="text-[11px] font-semibold text-indigo-700">Target Profit</div>
+              <div id="oProfit" class="text-lg font-bold text-indigo-900 tabular-nums mt-1">₹0</div>
+              <div id="oWinNeed" class="text-[10px] text-indigo-700">Breakeven: 0% WR</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Point Discipline Checklist -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">Pre-Trade Discipline Check</h3>
+              <span id="chkScore" class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">0/5</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+              <div id="chkBar" class="h-full bg-emerald-500 transition-all" style="width: 0%;"></div>
+            </div>
+            <div class="space-y-2 text-xs">
+              <label class="flex items-start gap-2 p-2 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="disc-chk mt-0.5 accent-emerald-600" />
+                <span><strong>Liquidity ≥ ₹25 Cr:</strong> Aasaani se buy/sell possible hai.</span>
+              </label>
+              <label class="flex items-start gap-2 p-2 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="disc-chk mt-0.5 accent-emerald-600" />
+                <span><strong>21 &amp; 55 EMA Aligned:</strong> Trend clear hai, choppy nahi.</span>
+              </label>
+              <label class="flex items-start gap-2 p-2 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="disc-chk mt-0.5 accent-emerald-600" />
+                <span><strong>Strong S/R Zone:</strong> 4–5 touches wala support/breakout hai.</span>
+              </label>
+              <label class="flex items-start gap-2 p-2 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="disc-chk mt-0.5 accent-emerald-600" />
+                <span><strong>R:R ≥ 1:2:</strong> Reward risk se kam se kam double hai.</span>
+              </label>
+              <label class="flex items-start gap-2 p-2 rounded-lg border border-slate-100 hover:bg-slate-50 cursor-pointer">
+                <input type="checkbox" class="disc-chk mt-0.5 accent-emerald-600" />
+                <span><strong>Risk ≤ 1–2%:</strong> Ek galat trade account nahi hila sakta.</span>
+              </label>
+            </div>
+          </div>
+          <div id="chkVerdict" class="text-xs font-semibold p-2.5 rounded-lg bg-slate-100 text-slate-600 text-center">
+            Trade lene se pehle checklist tick karein.
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW B: INTERACTIVE RISK-REWARD GAME -->
+      <div id="risk-game-view" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">R:R Training Game</span>
+                <span id="gRoundLabel" class="text-xs font-bold text-slate-600 tabular-nums">Round 1 / 10</span>
+              </div>
+              <h2 id="gTitle" class="text-base font-bold text-slate-900 mt-1">Loading setup...</h2>
+            </div>
+            <button id="gRestartBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+              Restart Game
+            </button>
+          </div>
+
+          <!-- Mini SVG Chart -->
+          <div class="rounded-xl bg-slate-950 p-3 border border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mb-2">
+              <span id="gSetupTag" class="font-bold text-emerald-400">SETUP</span>
+              <div class="flex items-center gap-3 tabular-nums">
+                <span class="text-sky-300">Entry: <strong id="gEntry">—</strong></span>
+                <span class="text-rose-400">SL: <strong id="gSL">—</strong></span>
+                <span class="text-emerald-400">Target: <strong id="gTarget">—</strong></span>
+                <span class="text-amber-300">R:R: <strong id="gRR">—</strong></span>
+              </div>
+            </div>
+            <svg id="gChartSvg" viewBox="0 0 600 200" class="w-full h-48 rounded-lg bg-slate-900"></svg>
+            <p id="gClue" class="text-xs text-slate-300 mt-2"></p>
+          </div>
+
+          <!-- Controls -->
+          <div id="gControls" class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-700">Kitna Risk loge is trade par?</span>
+              <div class="flex items-center gap-1.5">
+                <button data-g-risk="0.5" type="button" class="g-risk-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 text-slate-700 hover:bg-slate-50">0.5%</button>
+                <button data-g-risk="1" type="button" class="g-risk-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-600 bg-emerald-600 text-white">1% (Pro)</button>
+                <button data-g-risk="2" type="button" class="g-risk-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 text-slate-700 hover:bg-slate-50">2%</button>
+                <button data-g-risk="5" type="button" class="g-risk-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-rose-300 text-rose-700 hover:bg-rose-50">5% (Risky)</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <button id="gTakeBtn" type="button" class="py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm">
+                Take Trade ✓
+              </button>
+              <button id="gSkipBtn" type="button" class="py-2.5 rounded-xl text-sm font-bold bg-slate-800 hover:bg-slate-900 text-white transition shadow-sm">
+                Skip (Trap / Weak R:R) ✕
+              </button>
+            </div>
+          </div>
+
+          <!-- Round Result Feedback -->
+          <div id="gFeedbackBox" class="hidden rounded-xl p-3.5 border text-xs space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <strong id="gFeedbackTitle" class="text-sm"></strong>
+              <button id="gNextBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white font-semibold hover:bg-slate-800">
+                Next Round →
+              </button>
+            </div>
+            <p id="gFeedbackMsg"></p>
+          </div>
+        </div>
+
+        <!-- Game Stats + Equity Curve -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">Your Virtual Account</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-lg bg-slate-50 border border-slate-200 p-2.5">
+                <div class="text-[10px] font-semibold text-slate-500 uppercase">Capital</div>
+                <div id="gCap" class="text-base font-extrabold text-slate-900 tabular-nums">₹1,00,000</div>
+              </div>
+              <div class="rounded-lg bg-slate-50 border border-slate-200 p-2.5">
+                <div class="text-[10px] font-semibold text-slate-500 uppercase">Net P&amp;L</div>
+                <div id="gPnl" class="text-base font-extrabold text-slate-900 tabular-nums">₹0</div>
+              </div>
+              <div class="rounded-lg bg-slate-50 border border-slate-200 p-2.5">
+                <div class="text-[10px] font-semibold text-slate-500 uppercase">Win / Loss</div>
+                <div id="gWL" class="text-sm font-bold text-slate-900 tabular-nums">0W / 0L</div>
+              </div>
+              <div class="rounded-lg bg-slate-50 border border-slate-200 p-2.5">
+                <div class="text-[10px] font-semibold text-slate-500 uppercase">Traps Skipped</div>
+                <div id="gSkips" class="text-sm font-bold text-indigo-700 tabular-nums">0</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-[11px] font-semibold text-slate-600 mb-1.5">Live Equity Curve</div>
+              <div class="relative h-44">
+                <canvas id="equityChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div id="gFinalBanner" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-950"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 4: WATCHLIST & TRADE JOURNAL ==================== -->
+    <section id="tab-journal" class="tab-section hidden space-y-5 fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Starred Watchlist -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Ranjan's Swing Watchlist</h2>
+              <p class="text-[11px] text-slate-500">Top 10 Support/Breakout tables par ★ click karke yahan save karein.</p>
+            </div>
+            <button id="clearWatchBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100">Clear</button>
+          </div>
+          <div id="watchlistBox" class="space-y-2"></div>
+        </div>
+
+        <!-- Quick Swing Trade Journal -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Quick Daily Trade Journal</h2>
+            <p class="text-[11px] text-slate-500">Apna trade plan ya galti 1 line mein note karein (browser mein save rahega).</p>
+          </div>
+          <form id="journalForm" class="space-y-2.5">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="jSymbol" type="text" required placeholder="Stock (e.g. TATASTEEL)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs uppercase focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+              <select id="jType" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+                <option value="SUPPORT">Support Bounce</option>
+                <option value="BREAKOUT">Breakout Trade</option>
+                <option value="LESSON">Market Lesson</option>
+              </select>
+            </div>
+            <textarea id="jNote" rows="2" required placeholder="Entry, SL, reason ya rule follow kiya ya nahi..." class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+            <button type="submit" class="w-full py-2 rounded-lg text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition">Save Note to Journal</button>
+          </form>
+          <div id="journalList" class="space-y-2 max-h-72 overflow-y-auto scrollbar-thin pt-1"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CSV Upload Modal -->
+  <div id="csvModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-xl w-full p-5 space-y-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Upload Daily NSE CSV</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Chartink ya TradingView CSV upload karein—Support &amp; Breakout rows automatically separate ho jayengi.</p>
+        </div>
+        <button id="closeCsvModalBtn" type="button" class="p-1 text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label for="csvCatMode" class="block text-[11px] font-semibold text-slate-600 mb-1">Agar CSV mein type column na ho:</label>
+          <select id="csvCatMode" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+            <option value="AUTO" selected>Auto-Detect (RSI &lt; 52 → Support, RSI ≥ 52 → Breakout)</option>
+            <option value="SUPPORT">Sabhi rows Support list mein daalo</option>
+            <option value="BREAKOUT">Sabhi rows Breakout list mein daalo</option>
+          </select>
+        </div>
+        <label class="block border-2 border-dashed border-slate-300 rounded-xl p-4 text-center cursor-pointer hover:border-emerald-500 hover:bg-emerald-50/40">
+          <input id="csvFile" type="file" accept=".csv,text/csv" class="hidden" />
+          <div class="text-xs font-semibold text-slate-800">Click to select CSV file</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">Supports: symbol, sector, type, setup, cmp, turnover_cr, vol_ratio, entry, sl, target, rsi</div>
+        </label>
+        <textarea id="csvPaste" rows="4" placeholder="symbol,sector,type,setup,cmp,turnover_cr,vol_ratio,entry,sl,target,rsi" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-[11px] font-mono"></textarea>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button id="cancelCsvBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-700">Cancel</button>
+        <button id="applyCsvBtn" type="button" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">Load Stocks</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+      <span><strong>RANJAN TRADE DESK</strong> — Personal Educational &amp; Swing Planning Tool (Not SEBI-registered advice)</span>
+      <span>Market Pulse &amp; News grounded as of 28–29 Dec 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- Sample Top 10 Support + Top 10 Breakout Liquid NSE Stocks (Demo) ----------
+    const DEMO_STOCKS = [
+      // Top 10 Support + Liquidity
+      { id: 's1',  symbol: 'HDFCBANK',   sector: 'Banking',    type: 'SUPPORT',  setup: '1D Support + 55 EMA',  cmp: 862,  turnoverCr: 2240, volRatio: 1.42, entry: 866,  sl: 842,  target: 918,  rsi: 43.2 },
+      { id: 's2',  symbol: 'INFY',       sector: 'IT',         type: 'SUPPORT',  setup: '55 EMA Bounce',        cmp: 1172, turnoverCr: 1510, volRatio: 1.38, entry: 1178, sl: 1145, target: 1250, rsi: 41.8 },
+      { id: 's3',  symbol: 'TATASTEEL',  sector: 'Metals',     type: 'SUPPORT',  setup: '1W Support Zone',      cmp: 159,  turnoverCr: 890,  volRatio: 1.54, entry: 160,  sl: 153,  target: 176,  rsi: 39.5 },
+      { id: 's4',  symbol: 'BAJFINANCE', sector: 'NBFC',       type: 'SUPPORT',  setup: 'Hammer at 1D Sup',     cmp: 6910, turnoverCr: 1120, volRatio: 1.48, entry: 6940, sl: 6720, target: 7420, rsi: 38.4 },
+      { id: 's5',  symbol: 'TCS',        sector: 'IT',         type: 'SUPPORT',  setup: 'Double Bottom 1D',     cmp: 3985, turnoverCr: 980,  volRatio: 1.31, entry: 4000, sl: 3880, target: 4265, rsi: 44.0 },
+      { id: 's6',  symbol: 'LT',         sector: 'Infra',      type: 'SUPPORT',  setup: '55 EMA Reclaim',       cmp: 3560, turnoverCr: 760,  volRatio: 1.36, entry: 3575, sl: 3460, target: 3830, rsi: 45.6 },
+      { id: 's7',  symbol: 'SBIN',       sector: 'PSU Bank',   type: 'SUPPORT',  setup: 'Channel Lower Bounce', cmp: 824,  turnoverCr: 1340, volRatio: 1.45, entry: 828,  sl: 802,  target: 886,  rsi: 42.1 },
+      { id: 's8',  symbol: 'MARUTI',     sector: 'Auto',       type: 'SUPPORT',  setup: '1D Support Demand',    cmp: 11840,turnoverCr: 620,  volRatio: 1.29, entry: 11890,sl: 11520,target: 12700,rsi: 40.7 },
+      { id: 's9',  symbol: 'ONGC',       sector: 'Energy',     type: 'SUPPORT',  setup: 'RSI Div + Support',    cmp: 224,  turnoverCr: 495,  volRatio: 1.62, entry: 226,  sl: 217,  target: 247,  rsi: 36.9 },
+      { id: 's10', symbol: 'AXISBANK',   sector: 'Banking',    type: 'SUPPORT',  setup: '21/55 EMA Pullback',   cmp: 1142, turnoverCr: 845,  volRatio: 1.34, entry: 1148, sl: 1112, target: 1228, rsi: 46.2 },
+
+      // Top 10 Breakout + Liquidity
+      { id: 'b1',  symbol: 'RELIANCE',   sector: 'Energy',     type: 'BREAKOUT', setup: '20D High Breakout',    cmp: 1342, turnoverCr: 2480, volRatio: 1.92, entry: 1348, sl: 1304, target: 1448, rsi: 63.4 },
+      { id: 'b2',  symbol: 'SHRIRAMFIN', sector: 'NBFC',       type: 'BREAKOUT', setup: '50D Range Breakout',   cmp: 912,  turnoverCr: 720,  volRatio: 2.14, entry: 916,  sl: 882,  target: 992,  rsi: 66.8 },
+      { id: 'b3',  symbol: 'HINDALCO',   sector: 'Metals',     type: 'BREAKOUT', setup: 'Flag Breakout + Vol',  cmp: 915,  turnoverCr: 685,  volRatio: 1.88, entry: 919,  sl: 886,  target: 994,  rsi: 64.5 },
+      { id: 'b4',  symbol: 'ADANIPORTS', sector: 'Infra',      type: 'BREAKOUT', setup: 'Tight VCP Breakout',   cmp: 1318, turnoverCr: 810,  volRatio: 1.79, entry: 1324, sl: 1278, target: 1425, rsi: 62.1 },
+      { id: 'b5',  symbol: 'DRREDDY',    sector: 'Pharma',     type: 'BREAKOUT', setup: 'Cup & Handle Break',   cmp: 1365, turnoverCr: 540,  volRatio: 1.72, entry: 1370, sl: 1322, target: 1478, rsi: 61.9 },
+      { id: 'b6',  symbol: 'EICHERMOT',  sector: 'Auto',       type: 'BREAKOUT', setup: 'Fresh Swing High',     cmp: 8120, turnoverCr: 590,  volRatio: 1.68, entry: 8150, sl: 7880, target: 8740, rsi: 65.2 },
+      { id: 'b7',  symbol: 'BHARATFORG', sector: 'Defence',    type: 'BREAKOUT', setup: 'News + Volume Break',  cmp: 1485, turnoverCr: 465,  volRatio: 2.35, entry: 1492, sl: 1435, target: 1620, rsi: 68.4 },
+      { id: 'b8',  symbol: 'M&M',        sector: 'Auto',       type: 'BREAKOUT', setup: '20D High + 21 EMA',    cmp: 3475, turnoverCr: 910,  volRatio: 1.81, entry: 3488, sl: 3370, target: 3748, rsi: 64.0 },
+      { id: 'b9',  symbol: 'SUNPHARMA',  sector: 'Pharma',     type: 'BREAKOUT', setup: 'Resistance Flip',      cmp: 1852, turnoverCr: 530,  volRatio: 1.64, entry: 1858, sl: 1798, target: 1990, rsi: 60.7 },
+      { id: 'b10', symbol: 'ICICIBANK',  sector: 'Banking',    type: 'BREAKOUT', setup: 'Trend Continuation',   cmp: 1304, turnoverCr: 1790, volRatio: 1.76, entry: 1310, sl: 1268, target: 1405, rsi: 63.1 }
+    ];
+
+    // ---------- Verified Real Indian Market News (28–29 Dec 2026) ----------
+    const NEWS_ITEMS = [
+      {
+        id: 'n1',
+        cat: 'Market',
+        sentiment: 'Bullish',
+        date: '29 Dec 2026',
+        source: 'Livemint / Kotak Neo',
+        title: 'Nifty 50 Closes at 25,390 (+0.44%), Sensex at 82,519; GIFT Nifty Signals Positive Open',
+        summary: 'Monday ke early dip ke baad Indian benchmarks green mein close hue. GIFT Nifty subah ~25,426 (+49.5 pts) par trade kar raha hai. Analysts ke hisaab se Nifty ka immediate support 25,200 aur resistance 25,500–25,600 zone mein hai.',
+        takeaway: 'Dec 29 monthly F&O expiry day hai—25,200 ke upar hold kare to swing longs safe hain, par expiry volatility mein tight SL rakhein.'
+      },
+      {
+        id: 'n2',
+        cat: 'Macro',
+        sentiment: 'Bullish',
+        date: '28 Dec 2026',
+        source: 'Kotak Neo / Economic Times',
+        title: 'Banking & Financials Advance on Healthy RBI Credit Growth & Corporate Bond Reform',
+        summary: '15 Dec 2026 tak ke RBI data mein strong credit growth dikhne se Banking aur Financial stocks mein buying aayi. RBI ne corporate debt mein foreign inflows badhane ke liye Single Access Route bhi introduce kiya hai.',
+        takeaway: 'Private banks aur NBFCs (HDFC Bank, ICICI Bank, Shriram Finance) relative strength dikha rahe hain—pullbacks watch karein.'
+      },
+      {
+        id: 'n3',
+        cat: 'Stocks',
+        sentiment: 'Bullish',
+        date: '28 Dec 2026',
+        source: 'Economic Times',
+        title: 'Suzlon Energy & Inox Wind Jump Up to 7% on 25 GW Wind Repowering Assessment',
+        summary: 'Government ne net-zero goals ke liye 25 GW purane wind energy projects ko repower karne ka assessment shuru kiya hai, jisse Suzlon Energy aur Inox Wind last week ke lows se tez bounce kar gaye.',
+        takeaway: 'Renewable energy mein sharp reversal volume aaya hai—chase karne ke bajay 1H/1D pullback support par dekhein.'
+      },
+      {
+        id: 'n4',
+        cat: 'Stocks',
+        sentiment: 'Bullish',
+        date: '28 Dec 2026',
+        source: 'Kotak Neo',
+        title: 'Defence in Focus: Premier Explosives Bags ₹375 Cr Order; Bharat Forge AMCA L1 Bid',
+        summary: 'Premier Explosives ko Defence Ministry se ₹375 crore ka counter-measures order mila (12-month delivery). Saath hi Bharat Forge ke AMCA consortium ne India ke 5th-gen fighter programme ke liye L1 bid jeeti.',
+        takeaway: 'Defence theme mein fresh order triggers aa rahe hain—liquid defence stocks par volume breakout track karein.'
+      },
+      {
+        id: 'n5',
+        cat: 'Stocks',
+        sentiment: 'Neutral',
+        date: '28 Dec 2026',
+        source: 'Kotak Neo',
+        title: 'SMFG Eyes Larger Stake in Yes Bank; Swan Defence Signs 4-Tug Deal with Svitzer',
+        summary: 'Japan ke Sumitomo Mitsui Financial Group (SMFG) ne kaha ki woh Yes Bank mein apna stake badhane ki possibility dekh raha hai. Udhar Swan Defence ne Denmark ki Svitzer ke saath 4 tugs banane ka deal sign kiya.',
+        takeaway: 'News-driven gaps par pehle 15 min candle settle hone dein, phir hi intraday ya swing decision lein.'
+      },
+      {
+        id: 'n6',
+        cat: 'Macro',
+        sentiment: 'Bearish',
+        date: '28 Dec 2026',
+        source: 'Economic Times / TOI',
+        title: 'Rupee Slides 0.6% to 93.4950/USD; India FX Reserves Climb to $702.04 Billion',
+        summary: 'Global dollar strength aur higher US yields ke chalte INR 93.4950 per dollar par close hua—July ke baad sabse bada single-day drop. Positive side par India ke forex reserves $3.45B badhkar $702.04B pahunch gaye.',
+        takeaway: 'Kamzor rupee IT aur Pharma exporters ke liye supportive hota hai, jabki oil-import heavy sectors par dabav daal sakta hai.'
+      },
+      {
+        id: 'n7',
+        cat: 'Macro',
+        sentiment: 'Neutral',
+        date: '28 Dec 2026',
+        source: 'Economic Times',
+        title: 'SEBI Proposes Expanding Automated Insider Trading Restrictions Beyond Earnings',
+        summary: 'SEBI ne proposal diya hai ki automated trading restrictions sirf quarterly results tak seemit na rehkar baaki major UPSI events par bhi lagoo hon, jisse listed companies ke compliance officers par zimmedari badhegi.',
+        takeaway: 'Long-term market transparency ke liye positive step hai—operator/insider front-running kam hone mein madad milti hai.'
+      }
+    ];
+
+    // ---------- 10-Round Risk-Reward Survival Game Scenarios ----------
+    const GAME_ROUNDS = [
+      {
+        title: 'HDFCBANK — 1D Support + 55 EMA Bounce',
+        tag: 'SUPPORT BOUNCE • A+ SETUP',
+        entry: 865, sl: 845, target: 915,
+        clue: '4 baar 845 support hold kiya, 1.6x volume ke saath green hammer close. Clean 1:2.5 R:R!',
+        candles: [895, 885, 872, 860, 850, 847, 855, 865],
+        outcome: 'WIN',
+        after: [872, 886, 898, 916],
+        lesson: 'Clean support + 1:2.5 R:R par 1% risk lena textbook swing trading hai!'
+      },
+      {
+        title: 'MIDCAP XYZ — Extended Gap-Up Chase (TRAP!)',
+        tag: 'WEAK R:R • LOW VOLUME TRAP',
+        entry: 520, sl: 492, target: 545,
+        clue: 'Stock 3 din se already 14% bhag chuka hai, R:R sirf 1:0.9 hai aur volume average se kam hai.',
+        candles: [460, 472, 488, 502, 514, 518, 522, 520],
+        outcome: 'TRAP_LOSS',
+        after: [524, 512, 498, 488],
+        lesson: '1:0.9 R:R wala extended trade skip karna hi professional trader ki pehchan hai!'
+      },
+      {
+        title: 'RELIANCE — 20D High Breakout + 2x Volume',
+        tag: 'BREAKOUT • A+ SETUP',
+        entry: 1345, sl: 1305, target: 1445,
+        clue: 'Tight base se 2.1x volume par breakout, 21 EMA > 55 EMA. R:R = 1:2.5.',
+        candles: [1310, 1320, 1315, 1326, 1322, 1330, 1334, 1345],
+        outcome: 'WIN',
+        after: [1360, 1388, 1412, 1448],
+        lesson: 'Tight base + volume breakout mein 1:2.5 R:R jaldi deliver hota hai.'
+      },
+      {
+        title: 'SBIN — Support Reversal (Stop Loss Hit)',
+        tag: 'GOOD SETUP • NORMAL SL',
+        entry: 828, sl: 804, target: 882,
+        clue: 'Setup acha tha (R:R 1:2.25), lekin market mein sudden global news se support toot gaya.',
+        candles: [852, 842, 830, 818, 810, 815, 822, 828],
+        outcome: 'LOSS',
+        after: [832, 820, 811, 801],
+        lesson: 'Achhe setups mein bhi SL hit hota hai—isliye risk 1% rakhna zaroori hai taaki loss chhota rahe.'
+      },
+      {
+        title: 'SMALLCAP ABC — Illiquid Spike (TRAP!)',
+        tag: 'LOW LIQUIDITY • TRAP',
+        entry: 190, sl: 174, target: 204,
+        clue: 'Daily turnover sirf ₹3 Cr hai aur R:R sirf 1:0.88 hai. Operator dump ka risk high hai.',
+        candles: [176, 178, 177, 180, 182, 188, 192, 190],
+        outcome: 'TRAP_LOSS',
+        after: [186, 181, 177, 172],
+        lesson: 'Low liquidity + bad R:R wale stocks hamesha skip karein—capital bachana bhi profit hai!'
+      },
+      {
+        title: 'SHRIRAMFIN — 50D Range Breakout',
+        tag: 'BREAKOUT • A+ SETUP',
+        entry: 915, sl: 885, target: 990,
+        clue: 'Strong earnings + 2.2x volume ke saath 50D range break. R:R = 1:2.5.',
+        candles: [888, 895, 892, 902, 898, 906, 909, 915],
+        outcome: 'WIN',
+        after: [928, 952, 974, 992],
+        lesson: 'Sirf 1% risk par 1:2.5 target milne se pichle SL ka loss aasani se cover + profit ho gaya!'
+      },
+      {
+        title: 'TATASTEEL — 1W Support Zone Bounce',
+        tag: 'SUPPORT BOUNCE • GOOD SETUP',
+        entry: 160, sl: 153, target: 176,
+        clue: '1W dark green support zone par 5th touch, RSI oversold se turn up. R:R = 1:2.3.',
+        candles: [174, 169, 165, 160, 156, 155, 158, 160],
+        outcome: 'WIN',
+        after: [163, 168, 172, 177],
+        lesson: 'Higher timeframe (1W) support + patient entry = bada reward.'
+      },
+      {
+        title: 'INFY — Choppy Mid-Range Entry (TRAP!)',
+        tag: 'NO CLEAR LEVEL • TRAP',
+        entry: 1190, sl: 1155, target: 1225,
+        clue: 'Na support par hai na breakout par—beech range mein R:R sirf 1:1.0 hai.',
+        candles: [1215, 1195, 1205, 1185, 1198, 1182, 1195, 1190],
+        outcome: 'TRAP_LOSS',
+        after: [1196, 1180, 1168, 1152],
+        lesson: 'Mid-range choppy trades mein SL katne ka chance sabse zyada hota hai. Skip = Smart!'
+      },
+      {
+        title: 'BHARATFORG — Defence Order Breakout',
+        tag: 'BREAKOUT • NORMAL SL',
+        entry: 1490, sl: 1440, target: 1600,
+        clue: 'News ke baad 2.3x volume breakout, R:R 1:2.2—par market expiry par profit booking aa gayi.',
+        candles: [1435, 1448, 1445, 1460, 1468, 1474, 1482, 1490],
+        outcome: 'LOSS',
+        after: [1504, 1478, 1456, 1436],
+        lesson: 'Strict SL lagane se aap bade drawdown se bach gaye—yehi risk management ki power hai.'
+      },
+      {
+        title: 'ICICIBANK — 21 EMA Trend Continuation',
+        tag: 'TREND BREAKOUT • A+ SETUP',
+        entry: 1310, sl: 1270, target: 1410,
+        clue: 'Banking sector leader, 21 EMA support lekar fresh high break, R:R = 1:2.5.',
+        candles: [1278, 1290, 1286, 1296, 1292, 1300, 1304, 1310],
+        outcome: 'WIN',
+        after: [1325, 1354, 1385, 1414],
+        lesson: '50–60% win rate par bhi 1:2+ R:R aur 1% risk se account smoothly grow karta hai!'
+      }
+    ];
+
+    // ---------- App State ----------
+    const state = {
+      stocks: DEMO_STOCKS.map(s => ({ ...s })),
+      news: NEWS_ITEMS.map(n => ({ ...n })),
+      updatedAt: '29 Dec 2026 (Demo)',
+      isDemo: true,
+      watchlist: loadLS('rtd_watchlist', []),
+      savedNews: loadLS('rtd_saved_news', []),
+      journal: loadLS('rtd_journal', []),
+      newsCat: 'ALL',
+      game: {
+        idx: 0,
+        capital: 100000,
+        riskPct: 1,
+        wins: 0,
+        losses: 0,
+        trapsSkipped: 0,
+        equity: [100000],
+        answered: false
+      }
+    };
+
+    let equityChartInst = null;
+
+    function loadLS(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function saveLS(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toastContainer');
+      const cls = type === 'success' ? 'bg-emerald-700 text-white' : (type === 'error' ? 'bg-rose-700 text-white' : 'bg-slate-900 text-white');
+      const d = document.createElement('div');
+      d.className = `px-3.5 py-2.5 rounded-xl text-xs font-semibold shadow-lg fade-in ${cls}`;
+      d.textContent = msg;
+      box.appendChild(d);
+      setTimeout(() => { d.style.opacity = '0'; d.style.transition = 'opacity 0.25s'; setTimeout(() => d.remove(), 260); }, 2600);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function inr(n, dec = 0) {
+      if (!Number.isFinite(n)) return '—';
+      return '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function rrVal(entry, sl, target) {
+      const r = Math.abs(entry - sl);
+      const rw = Math.abs(target - entry);
+      return r > 0 ? rw / r : 0;
+    }
+
+    function copyText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('Copied!', 'success'), () => fallbackCopy(txt));
+      } else { fallbackCopy(txt); }
+    }
+    function fallbackCopy(txt) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Copied!', 'success'); } catch (e) {}
+      ta.remove();
+    }
+
+    // ---------- Tab Navigation ----------
+    function switchMainTab(name) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + name).classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        const active = b.getAttribute('data-tab') === name;
+        b.className = active
+          ? 'nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-emerald-600 text-white flex items-center gap-1.5'
+          : 'nav-tab whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:bg-slate-800 flex items-center gap-1.5';
+      });
+      if (name === 'risk' && !document.getElementById('risk-game-view').classList.contains('hidden')) {
+        renderEquityChart();
+      }
+    }
+
+    function switchRiskMode(mode) {
+      document.getElementById('risk-calc-view').classList.toggle('hidden', mode !== 'calc');
+      document.getElementById('risk-game-view').classList.toggle('hidden', mode !== 'game');
+      document.querySelectorAll('.risk-mode-btn').forEach(b => {
+        const active = b.getAttribute('data-risk-mode') === mode;
+        b.className = active
+          ? 'risk-mode-btn px-4 py-2 rounded-lg text-xs font-bold transition bg-slate-900 text-white'
+          : 'risk-mode-btn px-4 py-2 rounded-lg text-xs font-bold transition text-slate-600 hover:bg-slate-100';
+      });
+      if (mode === 'game') renderEquityChart();
+    }
+
+    // ---------- Scanner Rendering ----------
+    function fillSectors() {
+      const sel = document.getElementById('sectorSelect');
+      const prev = sel.value;
+      const secs = Array.from(new Set(state.stocks.map(s => s.sector || 'NSE'))).sort();
+      sel.innerHTML = '<option value="ALL">All Sectors</option>' + secs.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
+      if (secs.includes(prev)) sel.value = prev;
+    }
+
+    function renderStockTable(tbodyId, rows, theme) {
+      const tb = document.getElementById(tbodyId);
+      if (!rows.length) {
+        tb.innerHTML = `<tr><td colspan="12" class="py-7 text-center text-xs text-slate-400">Current filters mein koi stock match nahi hua.</td></tr>`;
+        return;
+      }
+      const pillCls = theme === 'indigo' ? 'bg-indigo-50 text-indigo-800 border-indigo-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200';
+      const btnCls  = theme === 'indigo' ? 'bg-indigo-600 hover:bg-indigo-700 text-white' : 'bg-emerald-600 hover:bg-emerald-700 text-white';
+
+      tb.innerHTML = rows.map(s => {
+        const rr = rrVal(s.entry, s.sl, s.target);
+        const starred = state.watchlist.includes(s.symbol);
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-2.5 px-3">
+              <button type="button" data-star="${esc(s.symbol)}" class="text-base leading-none ${starred ? 'text-amber-500' : 'text-slate-300 hover:text-amber-400'}">${starred ? '★' : '☆'}</button>
+            </td>
+            <td class="py-2.5 px-3">
+              <div class="font-bold text-slate-900">${esc(s.symbol)}</div>
+              <div class="text-[10px] text-slate-500">${esc(s.sector)}</div>
+            </td>
+            <td class="py-2.5 px-3"><span class="inline-block px-2 py-0.5 rounded border text-[11px] font-medium whitespace-nowrap ${pillCls}">${esc(s.setup)}</span></td>
+            <td class="py-2.5 px-3 text-right font-semibold tabular-nums">${inr(s.cmp)}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap font-medium text-slate-700">₹${s.turnoverCr.toLocaleString('en-IN')} Cr</td>
+            <td class="py-2.5 px-3 text-right tabular-nums"><span class="px-1.5 py-0.5 rounded bg-slate-100 font-semibold">${s.volRatio.toFixed(2)}x</span></td>
+            <td class="py-2.5 px-3 text-right tabular-nums">${inr(s.entry)}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums text-rose-600 font-medium">${inr(s.sl)}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums text-emerald-700 font-medium">${inr(s.target)}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums font-bold ${rr >= 2 ? 'text-emerald-700' : 'text-amber-700'}">1:${rr.toFixed(1)}</td>
+            <td class="py-2.5 px-3 text-right tabular-nums hide-xs">${s.rsi.toFixed(1)}</td>
+            <td class="py-2.5 px-3 text-center">
+              <button type="button" data-load-calc="${esc(s.id)}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${btnCls}">Plan</button>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderScanner() {
+      const q = document.getElementById('searchStock').value.trim().toLowerCase();
+      const minT = parseFloat(document.getElementById('minTurnoverSelect').value) || 0;
+      const minV = parseFloat(document.getElementById('minVolSelect').value) || 0;
+      const sec = document.getElementById('sectorSelect').value;
+      const view = document.getElementById('listViewSelect').value;
+
+      const filtered = state.stocks.filter(s => {
+        if (s.turnoverCr < minT) return false;
+        if (s.volRatio < minV) return false;
+        if (sec !== 'ALL' && s.sector !== sec) return false;
+        if (q && !`${s.symbol} ${s.sector} ${s.setup}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const sup = filtered.filter(s => s.type === 'SUPPORT').slice(0, 10);
+      const brk = filtered.filter(s => s.type === 'BREAKOUT').slice(0, 10);
+
+      document.getElementById('kpiSupCount').textContent = String(sup.length);
+      document.getElementById('kpiBrkCount').textContent = String(brk.length);
+      document.getElementById('kpiLiqVal').textContent = minT > 0 ? `₹${minT} Cr` : 'All';
+      document.getElementById('supBadge').textContent = `${sup.length} stocks`;
+      document.getElementById('brkBadge').textContent = `${brk.length} stocks`;
+
+      document.getElementById('supportSection').classList.toggle('hidden', view === 'BREAKOUT');
+      document.getElementById('breakoutSection').classList.toggle('hidden', view === 'SUPPORT');
+      document.getElementById('demoBanner').classList.toggle('hidden', !state.isDemo);
+
+      renderStockTable('supportTbody', sup, 'indigo');
+      renderStockTable('breakoutTbody', brk, 'emerald');
+      renderWatchlist();
+    }
+
+    // ---------- News Rendering ----------
+    function renderNews() {
+      document.getElementById('savedNewsCount').textContent = String(state.savedNews.length);
+      const list = state.news.filter(n => {
+        if (state.newsCat === 'ALL') return true;
+        if (state.newsCat === 'SAVED') return state.savedNews.includes(n.id);
+        return n.cat === state.newsCat;
+      });
+
+      const grid = document.getElementById('newsGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="md:col-span-2 bg-white rounded-xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-500">Is category mein abhi koi saved news nahi hai.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(n => {
+        const isSaved = state.savedNews.includes(n.id);
+        const sentCls = n.sentiment === 'Bullish'
+          ? 'bg-emerald-100 text-emerald-800'
+          : (n.sentiment === 'Bearish' ? 'bg-rose-100 text-rose-800' : 'bg-slate-100 text-slate-700');
+        return `
+          <article class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full font-bold ${sentCls}">${esc(n.sentiment)}</span>
+                  <span class="text-slate-500 font-medium">${esc(n.source)} • ${esc(n.date)}</span>
+                </div>
+                <button type="button" data-save-news="${esc(n.id)}" class="text-xs font-semibold px-2 py-0.5 rounded border ${isSaved ? 'bg-amber-100 border-amber-300 text-amber-900' : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'}">
+                  ${isSaved ? '★ Saved' : '☆ Save'}
+                </button>
+              </div>
+              <h3 class="text-sm font-bold text-slate-900 leading-snug">${esc(n.title)}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${esc(n.summary)}</p>
+            </div>
+            <div class="rounded-lg bg-slate-900 text-slate-100 p-2.5 text-[11px] flex items-center justify-between gap-2">
+              <div><span class="font-bold text-emerald-400">Ranjan Trader Takeaway:</span> ${esc(n.takeaway)}</div>
+              ${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-emerald-300 hover:underline font-semibold">Read →</a>` : ''}
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    // ---------- Risk Calculator ----------
+    function updateCalc() {
+      const cap = parseFloat(document.getElementById('cCapital').value) || 0;
+      const rPct = parseFloat(document.getElementById('cRiskPct').value) || 0;
+      const side = document.getElementById('cDirection').value;
+      const entry = parseFloat(document.getElementById('cEntry').value) || 0;
+      const sl = parseFloat(document.getElementById('cSL').value) || 0;
+      const tgt = parseFloat(document.getElementById('cTarget').value) || 0;
+
+      const riskPS = side === 'LONG' ? (entry - sl) : (sl - entry);
+      const rewPS  = side === 'LONG' ? (tgt - entry) : (entry - tgt);
+      const alertEl = document.getElementById('cAlert');
+
+      if (entry <= 0 || sl <= 0 || riskPS <= 0) {
+        document.getElementById('oQty').textContent = '0';
+        document.getElementById('oCap').textContent = '₹0';
+        document.getElementById('oCapPct').textContent = 'Invalid SL';
+        document.getElementById('oLoss').textContent = '₹0';
+        document.getElementById('oSlPct').textContent = '—';
+        document.getElementById('oProfit').textContent = '₹0';
+        document.getElementById('oWinNeed').textContent = '—';
+        document.getElementById('cRRText').textContent = 'Invalid levels';
+        alertEl.className = 'rounded-lg p-2.5 text-xs font-medium border bg-rose-50 border-rose-200 text-rose-800';
+        alertEl.textContent = side === 'LONG' ? 'Long trade mein Stop Loss Entry se neeche hona chahiye.' : 'Short trade mein Stop Loss Entry se upar hona chahiye.';
+        alertEl.classList.remove('hidden');
+        return;
+      }
+
+      const maxRisk = cap * (rPct / 100);
+      const qtyByRisk = Math.floor(maxRisk / riskPS);
+      const qtyByCap  = Math.floor(cap / entry);
+      const qty = Math.max(0, Math.min(qtyByRisk, qtyByCap));
+      const used = qty * entry;
+      const usedPct = cap > 0 ? (used / cap) * 100 : 0;
+      const loss = qty * riskPS;
+      const slPct = (riskPS / entry) * 100;
+      const profit = rewPS > 0 ? qty * rewPS : 0;
+      const rr = rewPS > 0 ? rewPS / riskPS : 0;
+      const beWin = rr > 0 ? (100 / (1 + rr)) : 100;
+
+      document.getElementById('oQty').textContent = qty.toLocaleString('en-IN');
+      document.getElementById('oCap').textContent = inr(used);
+      document.getElementById('oCapPct').textContent = `${usedPct.toFixed(1)}% of capital`;
+      document.getElementById('oLoss').textContent = inr(loss);
+      document.getElementById('oSlPct').textContent = `${slPct.toFixed(1)}% SL gap`;
+      document.getElementById('oProfit').textContent = inr(profit);
+      document.getElementById('oWinNeed').textContent = `Breakeven: ${beWin.toFixed(0)}% WR`;
+      document.getElementById('cRRText').textContent = `R:R 1 : ${rr.toFixed(2)}`;
+
+      const riskBarPct = rr > 0 ? Math.max(12, Math.min(88, 100 / (1 + rr))) : 50;
+      document.getElementById('barRisk').style.width = `${riskBarPct}%`;
+      document.getElementById('barReward').style.width = `${100 - riskBarPct}%`;
+
+      if (rr < 1.8) {
+        alertEl.className = 'rounded-lg p-2.5 text-xs font-medium border bg-amber-50 border-amber-200 text-amber-900';
+        alertEl.textContent = `Warning: R:R 1:${rr.toFixed(1)} kam hai. Swing trading mein kam se kam 1:2 target rakhein.`;
+        alertEl.classList.remove('hidden');
+      } else if (rPct > 2) {
+        alertEl.className = 'rounded-lg p-2.5 text-xs font-medium border bg-amber-50 border-amber-200 text-amber-900';
+        alertEl.textContent = `Risk ${rPct}% thoda high hai—1% to 2% safe swing range hoti hai.`;
+        alertEl.classList.remove('hidden');
+      } else {
+        alertEl.classList.add('hidden');
+      }
+    }
+
+    function updateDiscipline() {
+      const items = Array.from(document.querySelectorAll('.disc-chk'));
+      const c = items.filter(i => i.checked).length;
+      document.getElementById('chkScore').textContent = `${c}/5`;
+      document.getElementById('chkBar').style.width = `${(c / 5) * 100}%`;
+      const v = document.getElementById('chkVerdict');
+      if (c === 5) {
+        v.className = 'text-xs font-semibold p-2.5 rounded-lg bg-emerald-100 text-emerald-900 text-center';
+        v.textContent = 'A+ Setup! Discipline ke saath trade execute kar sakte hain.';
+      } else if (c >= 3) {
+        v.className = 'text-xs font-semibold p-2.5 rounded-lg bg-amber-100 text-amber-900 text-center';
+        v.textContent = 'Average Setup — baaki rules check karein ya half quantity lein.';
+      } else {
+        v.className = 'text-xs font-semibold p-2.5 rounded-lg bg-slate-100 text-slate-600 text-center';
+        v.textContent = 'Trade lene se pehle checklist tick karein.';
+      }
+    }
+
+    // ---------- Risk-Reward Survival Game ----------
+    function drawGameChart(round, showOutcome) {
+      const svg = document.getElementById('gChartSvg');
+      const allPrices = showOutcome ? [...round.candles, ...round.after, round.sl, round.target] : [...round.candles, round.sl, round.target];
+      const minP = Math.min(...allPrices) * 0.992;
+      const maxP = Math.max(...allPrices) * 1.008;
+      const span = Math.max(1, maxP - minP);
+      const mapY = p => 182 - ((p - minP) / span) * 164;
+
+      const yE = mapY(round.entry);
+      const ySL = mapY(round.sl);
+      const yT = mapY(round.target);
+
+      let html = `
+        <rect x="0" y="${yT}" width="600" height="${Math.max(2, yE - yT)}" fill="rgba(16,185,129,0.12)" />
+        <rect x="0" y="${yE}" width="600" height="${Math.max(2, ySL - yE)}" fill="rgba(244,63,94,0.12)" />
+        <line x1="0" y1="${yT}" x2="600" y2="${yT}" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 4" />
+        <line x1="0" y1="${yE}" x2="600" y2="${yE}" stroke="#38bdf8" stroke-width="1.5" />
+        <line x1="0" y1="${ySL}" x2="600" y2="${ySL}" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="5 4" />
+        <text x="592" y="${yT - 4}" text-anchor="end" fill="#34d399" font-size="10" font-weight="700">TARGET ₹${round.target}</text>
+        <text x="592" y="${yE - 4}" text-anchor="end" fill="#7dd3fc" font-size="10" font-weight="700">ENTRY ₹${round.entry}</text>
+        <text x="592" y="${ySL + 12}" text-anchor="end" fill="#fb7185" font-size="10" font-weight="700">SL ₹${round.sl}</text>
+      `;
+
+      const pts = showOutcome ? [...round.candles, ...round.after] : round.candles;
+      const stepX = 40;
+      const startX = 40;
+      let poly = '';
+      pts.forEach((p, idx) => {
+        const x = startX + idx * stepX;
+        const y = mapY(p);
+        poly += `${x},${y} `;
+        const prev = idx > 0 ? pts[idx - 1] : p;
+        const up = p >= prev;
+        const col = idx >= round.candles.length ? (round.outcome === 'WIN' ? '#10b981' : '#f43f5e') : (up ? '#22c55e' : '#ef4444');
+        const yPrev = mapY(prev);
+        const top = Math.min(y, yPrev);
+        const h = Math.max(4, Math.abs(y - yPrev));
+        html += `<line x1="${x}" y1="${top - 5}" x2="${x}" y2="${top + h + 5}" stroke="${col}" stroke-width="1.5" />`;
+        html += `<rect x="${x - 6}" y="${top}" width="12" height="${h}" rx="2" fill="${col}" />`;
+      });
+
+      html += `<polyline fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" points="${poly.trim()}" />`;
+      svg.innerHTML = html;
+    }
+
+    function renderEquityChart() {
+      const ctx = document.getElementById('equityChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+      const labels = state.game.equity.map((_, i) => i === 0 ? 'Start' : `R${i}`);
+      if (equityChartInst) equityChartInst.destroy();
+      equityChartInst = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Capital (₹)',
+            data: state.game.equity,
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16,185,129,0.12)',
+            fill: true,
+            tension: 0.25,
+            pointRadius: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { ticks: { font: { size: 10 }, callback: v => '₹' + Math.round(v / 1000) + 'k' } },
+            x: { ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    function renderGameRound() {
+      const g = state.game;
+      const round = GAME_ROUNDS[g.idx];
+      const rr = rrVal(round.entry, round.sl, round.target);
+
+      document.getElementById('gRoundLabel').textContent = `Round ${g.idx + 1} / ${GAME_ROUNDS.length}`;
+      document.getElementById('gTitle').textContent = round.title;
+      document.getElementById('gSetupTag').textContent = round.tag;
+      document.getElementById('gEntry').textContent = inr(round.entry);
+      document.getElementById('gSL').textContent = inr(round.sl);
+      document.getElementById('gTarget').textContent = inr(round.target);
+      document.getElementById('gRR').textContent = `1 : ${rr.toFixed(2)}`;
+      document.getElementById('gClue').textContent = round.clue;
+
+      document.getElementById('gCap').textContent = inr(Math.round(g.capital));
+      const pnl = Math.round(g.capital - 100000);
+      const pnlEl = document.getElementById('gPnl');
+      pnlEl.textContent = (pnl >= 0 ? '+' : '') + inr(pnl);
+      pnlEl.className = `text-base font-extrabold tabular-nums ${pnl >= 0 ? 'text-emerald-700' : 'text-rose-600'}`;
+      document.getElementById('gWL').textContent = `${g.wins}W / ${g.losses}L`;
+      document.getElementById('gSkips').textContent = String(g.trapsSkipped);
+
+      document.getElementById('gControls').classList.toggle('hidden', g.answered);
+      document.getElementById('gFeedbackBox').classList.toggle('hidden', !g.answered);
+      document.getElementById('gFinalBanner').classList.add('hidden');
+
+      drawGameChart(round, g.answered);
+      renderEquityChart();
+    }
+
+    function playGameAction(action) {
+      const g = state.game;
+      if (g.answered) return;
+      const round = GAME_ROUNDS[g.idx];
+      const rr = rrVal(round.entry, round.sl, round.target);
+      const riskAmt = g.capital * (g.riskPct / 100);
+      const fb = document.getElementById('gFeedbackBox');
+      const ft = document.getElementById('gFeedbackTitle');
+      const fm = document.getElementById('gFeedbackMsg');
+
+      if (action === 'TAKE') {
+        if (round.outcome === 'WIN') {
+          const gain = riskAmt * rr;
+          g.capital += gain;
+          g.wins += 1;
+          fb.className = 'rounded-xl p-3.5 border text-xs space-y-2 bg-emerald-50 border-emerald-200 text-emerald-950';
+          ft.textContent = `TARGET HIT! +${inr(Math.round(gain))} (Risk ${g.riskPct}% → +${(g.riskPct * rr).toFixed(1)}%)`;
+        } else {
+          g.capital -= riskAmt;
+          g.losses += 1;
+          fb.className = 'rounded-xl p-3.5 border text-xs space-y-2 bg-rose-50 border-rose-200 text-rose-950';
+          ft.textContent = `STOP LOSS HIT! -${inr(Math.round(riskAmt))} (-${g.riskPct}%)`;
+        }
+      } else {
+        if (round.outcome === 'TRAP_LOSS') {
+          g.trapsSkipped += 1;
+          fb.className = 'rounded-xl p-3.5 border text-xs space-y-2 bg-indigo-50 border-indigo-200 text-indigo-950';
+          ft.textContent = 'SMART SKIP! Aapne Trap avoid kar liya (+0 loss)';
+        } else if (round.outcome === 'WIN') {
+          fb.className = 'rounded-xl p-3.5 border text-xs space-y-2 bg-amber-50 border-amber-200 text-amber-950';
+          ft.textContent = 'A+ Setup Missed — Koi baat nahi, capital safe hai.';
+        } else {
+          fb.className = 'rounded-xl p-3.5 border text-xs space-y-2 bg-slate-100 border-slate-200 text-slate-900';
+          ft.textContent = 'Skipped — Yeh SL hit hone wala trade tha!';
+        }
+      }
+
+      fm.textContent = round.lesson;
+      g.equity.push(Math.round(g.capital));
+      g.answered = true;
+      document.getElementById('gNextBtn').textContent = g.idx === GAME_ROUNDS.length - 1 ? 'See Final Score →' : 'Next Round →';
+      renderGameRound();
+    }
+
+    function nextGameStep() {
+      const g = state.game;
+      if (g.idx < GAME_ROUNDS.length - 1) {
+        g.idx += 1;
+        g.answered = false;
+        renderGameRound();
+      } else {
+        const pnl = Math.round(g.capital - 100000);
+        const pct = ((pnl / 100000) * 100).toFixed(1);
+        const grade = pnl >= 5000 ? 'PRO SWING TRADER 🏆' : (pnl >= 0 ? 'DISCIPLINED TRADER 👍' : 'NEEDS TIGHTER RISK CONTROL ⚠️');
+        const ban = document.getElementById('gFinalBanner');
+        ban.innerHTML = `<strong>Game Over — ${grade}</strong><br/>Final Capital: <strong>${inr(Math.round(g.capital))}</strong> (${pnl >= 0 ? '+' : ''}${pct}%) | ${g.wins}W / ${g.losses}L | Traps Skipped: ${g.trapsSkipped}. Restart karke 1% risk vs 5% risk ka farq test karein!`;
+        ban.classList.remove('hidden');
+        document.getElementById('gFeedbackBox').classList.add('hidden');
+      }
+    }
+
+    function resetGame() {
+      state.game = { idx: 0, capital: 100000, riskPct: 1, wins: 0, losses: 0, trapsSkipped: 0, equity: [100000], answered: false };
+      document.querySelectorAll('.g-risk-btn').forEach(b => {
+        const is1 = b.getAttribute('data-g-risk') === '1';
+        b.className = is1
+          ? 'g-risk-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-600 bg-emerald-600 text-white'
+          : 'g-risk-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 text-slate-700 hover:bg-slate-50';
+      });
+      renderGameRound();
+    }
+
+    // ---------- Watchlist & Journal ----------
+    function renderWatchlist() {
+      document.getElementById('watchCountBadge').textContent = String(state.watchlist.length);
+      const box = document.getElementById('watchlistBox');
+      if (!state.watchlist.length) {
+        box.innerHTML = `<div class="rounded-lg border border-dashed border-slate-300 p-6 text-center text-xs text-slate-400">Abhi koi stock starred nahi hai. Scanner mein ★ click karein.</div>`;
+        return;
+      }
+      const items = state.watchlist.map(sym => state.stocks.find(s => s.symbol === sym)).filter(Boolean);
+      box.innerHTML = items.map(s => `
+        <div class="p-3 rounded-lg border border-slate-200 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <span class="font-bold text-slate-900">${esc(s.symbol)}</span>
+            <span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold ${s.type === 'SUPPORT' ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'}">${esc(s.type)}</span>
+            <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Entry ${inr(s.entry)} | SL ${inr(s.sl)} | Tgt ${inr(s.target)} | ₹${s.turnoverCr} Cr</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-load-calc="${esc(s.id)}" class="px-2 py-1 rounded bg-slate-900 text-white text-[11px] font-semibold">Calc</button>
+            <button type="button" data-star="${esc(s.symbol)}" class="px-2 py-1 rounded border border-slate-200 text-slate-500 hover:text-rose-600 text-[11px]">✕</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function renderJournal() {
+      const list = document.getElementById('journalList');
+      if (!state.journal.length) {
+        list.innerHTML = `<div class="text-xs text-slate-400 text-center py-4">Abhi koi journal note nahi hai.</div>`;
+        return;
+      }
+      list.innerHTML = state.journal.map((j, idx) => `
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <strong class="text-slate-900">${esc(j.symbol)}</strong>
+              <span class="text-[10px] px-1.5 py-0.2 rounded bg-slate-200 text-slate-700 font-semibold">${esc(j.type)}</span>
+              <span class="text-[10px] text-slate-400">${esc(j.date)}</span>
+            </div>
+            <p class="text-slate-700 mt-0.5">${esc(j.note)}</p>
+          </div>
+          <button type="button" data-del-journal="${idx}" class="text-slate-400 hover:text-rose-600 text-xs px-1">✕</button>
+        </div>`).join('');
+    }
+
+    // ---------- CSV Import ----------
+    function parseCSV(text) {
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length < 2) { showToast('CSV mein header + data rows honi chahiye.', 'error'); return false; }
+      const headers = lines[0].split(',').map(h => h.trim().toLowerCase().replace(/[^a-z0-9]/g, ''));
+      const mode = document.getElementById('csvCatMode').value;
+      const idx = arr => { for (const k of arr) { const i = headers.findIndex(h => h === k || h.includes(k)); if (i !== -1) return i; } return -1; };
+
+      const iSym = idx(['symbol','nsecode','stock','ticker']);
+      if (iSym === -1) { showToast('CSV mein "symbol" column nahi mila.', 'error'); return false; }
+      const iSec = idx(['sector','industry']), iType = idx(['type','category']), iSetup = idx(['setup','pattern']);
+      const iCmp = idx(['cmp','close','ltp','price']), iTurn = idx(['turnovercr','turnover']), iVol = idx(['volratio','rvol']);
+      const iE = idx(['entry','buy']), iSL = idx(['sl','stoploss']), iT = idx(['target','tgt']), iRsi = idx(['rsi']);
+      const num = (v, f) => { const n = parseFloat(String(v ?? '').replace(/[₹,%\s]/g, '')); return Number.isFinite(n) ? n : f; };
+
+      const rows = [];
+      for (let r = 1; r < lines.length; r++) {
+        const c = lines[r].split(',').map(x => x.trim().replace(/^"|"$/g, ''));
+        const sym = (c[iSym] || '').toUpperCase().replace(/[^A-Z0-9&-]/g, '');
+        if (!sym) continue;
+        const cmp = iCmp !== -1 ? num(c[iCmp], 100) : 100;
+        const rsi = iRsi !== -1 ? num(c[iRsi], 55) : 55;
+        let type = mode === 'AUTO'
+          ? (iType !== -1 && /sup|rev|dip/i.test(c[iType]) ? 'SUPPORT' : (iType !== -1 && /brk|break/i.test(c[iType]) ? 'BREAKOUT' : (rsi < 52 ? 'SUPPORT' : 'BREAKOUT')))
+          : mode;
+        const entry = iE !== -1 ? num(c[iE], Math.round(cmp * 1.004)) : Math.round(cmp * 1.004);
+        const sl = iSL !== -1 ? num(c[iSL], Math.round(entry * 0.96)) : Math.round(entry * 0.96);
+        const target = iT !== -1 ? num(c[iT], Math.round(entry + Math.max(1, entry - sl) * 2.2)) : Math.round(entry + Math.max(1, entry - sl) * 2.2);
+        rows.push({
+          id: `c${r}_${sym}`, symbol: sym,
+          sector: iSec !== -1 && c[iSec] ? c[iSec] : 'NSE',
+          type, setup: iSetup !== -1 && c[iSetup] ? c[iSetup] : (type === 'SUPPORT' ? 'Support Setup' : 'Breakout Setup'),
+          cmp, turnoverCr: iTurn !== -1 ? Math.round(num(c[iTurn], 50)) : 50,
+          volRatio: iVol !== -1 ? num(c[iVol], 1.5) : 1.5, entry, sl, target, rsi
+        });
+      }
+      if (!rows.length) { showToast('Koi valid row parse nahi hui.', 'error'); return false; }
+      state.stocks = rows; state.isDemo = false;
+      fillSectors(); renderScanner();
+      showToast(`${rows.length} stocks loaded!`, 'success');
+      return true;
+    }
+
+    // ---------- Event Listeners ----------
+    document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchMainTab(b.getAttribute('data-tab'))));
+    document.querySelectorAll('.risk-mode-btn').forEach(b => b.addEventListener('click', () => switchRiskMode(b.getAttribute('data-risk-mode'))));
+
+    document.getElementById('toggleChartinkRulesBtn').addEventListener('click', () => {
+      document.getElementById('chartinkRulesBox').classList.toggle('hidden');
+    });
+
+    document.getElementById('downloadCsvTemplateBtn').addEventListener('click', () => {
+      const hdr = 'symbol,sector,type,setup,cmp,turnover_cr,vol_ratio,entry,sl,target,rsi\n';
+      const body = DEMO_STOCKS.map(s => `${s.symbol},${s.sector},${s.type},${s.setup},${s.cmp},${s.turnoverCr},${s.volRatio},${s.entry},${s.sl},${s.target},${s.rsi}`).join('\n');
+      const blob = new Blob([hdr + body], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'ranjan_trade_desk_template.csv';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast('CSV template downloaded!', 'success');
+    });
+
+    ['searchStock','minTurnoverSelect','minVolSelect','sectorSelect','listViewSelect'].forEach(id => {
+      document.getElementById(id).addEventListener(id === 'searchStock' ? 'input' : 'change', renderScanner);
+    });
+
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      state.stocks = DEMO_STOCKS.map(s => ({ ...s }));
+      state.isDemo = true;
+      document.getElementById('searchStock').value = '';
+      document.getElementById('minTurnoverSelect').value = '25';
+      document.getElementById('minVolSelect').value = '0';
+      document.getElementById('sectorSelect').value = 'ALL';
+      document.getElementById('listViewSelect').value = 'BOTH';
+      fillSectors(); renderScanner();
+      showToast('Demo Top 10 + 10 stocks restored.', 'info');
+    });
+
+    document.querySelectorAll('.news-cat-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        state.newsCat = b.getAttribute('data-news-cat');
+        document.querySelectorAll('.news-cat-btn').forEach(btn => {
+          const active = btn.getAttribute('data-news-cat') === state.newsCat;
+          btn.className = active
+            ? 'news-cat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white'
+            : 'news-cat-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+        renderNews();
+      });
+    });
+
+    ['cCapital','cRiskPct','cDirection','cEntry','cSL','cTarget'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateCalc);
+    });
+    document.querySelectorAll('.disc-chk').forEach(c => c.addEventListener('change', updateDiscipline));
+
+    document.querySelectorAll('.g-risk-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        state.game.riskPct = parseFloat(b.getAttribute('data-g-risk')) || 1;
+        document.querySelectorAll('.g-risk-btn').forEach(btn => {
+          const active = btn === b;
+          btn.className = active
+            ? 'g-risk-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-600 bg-emerald-600 text-white'
+            : 'g-risk-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-300 text-slate-700 hover:bg-slate-50';
+        });
+      });
+    });
+
+    document.getElementById('gTakeBtn').addEventListener('click', () => playGameAction('TAKE'));
+    document.getElementById('gSkipBtn').addEventListener('click', () => playGameAction('SKIP'));
+    document.getElementById('gNextBtn').addEventListener('click', nextGameStep);
+    document.getElementById('gRestartBtn').addEventListener('click', resetGame);
+
+    document.getElementById('clearWatchBtn').addEventListener('click', () => {
+      state.watchlist = []; saveLS('rtd_watchlist', []); renderScanner(); showToast('Watchlist cleared.', 'info');
+    });
+
+    document.getElementById('journalForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const sym = document.getElementById('jSymbol').value.trim().toUpperCase();
+      const type = document.getElementById('jType').value;
+      const note = document.getElementById('jNote').value.trim();
+      if (!sym || !note) return;
+      state.journal.unshift({ symbol: sym, type, note, date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) });
+      saveLS('rtd_journal', state.journal);
+      document.getElementById('jSymbol').value = '';
+      document.getElementById('jNote').value = '';
+      renderJournal();
+      showToast('Journal note saved!', 'success');
+    });
+
+    // CSV Modal
+    const openCsv = () => { const m = document.getElementById('csvModal'); m.classList.remove('hidden'); m.classList.add('flex'); };
+    const closeCsv = () => { const m = document.getElementById('csvModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+    document.getElementById('openCsvModalBtn').addEventListener('click', openCsv);
+    document.getElementById('closeCsvModalBtn').addEventListener('click', closeCsv);
+    document.getElementById('cancelCsvBtn').addEventListener('click', closeCsv);
+    document.getElementById('csvModal').addEventListener('click', e => { if (e.target.id === 'csvModal') closeCsv(); });
+    document.getElementById('csvFile').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { if (parseCSV(String(r.result || ''))) closeCsv(); e.target.value = ''; };
+      r.readAsText(f);
+    });
+    document.getElementById('applyCsvBtn').addEventListener('click', () => {
+      if (parseCSV(document.getElementById('csvPaste').value)) closeCsv();
+    });
+
+    // Delegated Global Clicks
+    document.addEventListener('click', e => {
+      const starBtn = e.target.closest('[data-star]');
+      if (starBtn) {
+        const sym = starBtn.getAttribute('data-star');
+        if (state.watchlist.includes(sym)) {
+          state.watchlist = state.watchlist.filter(x => x !== sym);
+          showToast(`${sym} removed from watchlist.`, 'info');
+        } else {
+          state.watchlist.push(sym);
+          showToast(`${sym} added to watchlist!`, 'success');
+        }
+        saveLS('rtd_watchlist', state.watchlist);
+        renderScanner();
+        return;
+      }
+
+      const calcBtn = e.target.closest('[data-load-calc]');
+      if (calcBtn) {
+        const st = state.stocks.find(s => s.id === calcBtn.getAttribute('data-load-calc'));
+        if (st) {
+          document.getElementById('cDirection').value = 'LONG';
+          document.getElementById('cEntry').value = st.entry;
+          document.getElementById('cSL').value = st.sl;
+          document.getElementById('cTarget').value = st.target;
+          const p = document.getElementById('calcActivePill');
+          p.textContent = `${st.symbol} • ${st.setup}`;
+          p.classList.remove('hidden');
+          updateCalc();
+          switchMainTab('risk');
+          switchRiskMode('calc');
+          showToast(`${st.symbol} loaded in Calculator.`, 'info');
+        }
+        return;
+      }
+
+      const newsBtn = e.target.closest('[data-save-news]');
+      if (newsBtn) {
+        const id = newsBtn.getAttribute('data-save-news');
+        if (state.savedNews.includes(id)) state.savedNews = state.savedNews.filter(x => x !== id);
+        else state.savedNews.push(id);
+        saveLS('rtd_saved_news', state.savedNews);
+        renderNews();
+        return;
+      }
+
+      const delJ = e.target.closest('[data-del-journal]');
+      if (delJ) {
+        const idx = parseInt(delJ.getAttribute('data-del-journal'), 10);
+        state.journal.splice(idx, 1);
+        saveLS('rtd_journal', state.journal);
+        renderJournal();
+        return;
+      }
+
+      const cpBtn = e.target.closest('.copy-rule-btn');
+      if (cpBtn) {
+        const el = document.getElementById(cpBtn.getAttribute('data-copy-id'));
+        if (el) copyText(el.textContent);
+      }
+    });
+
+    // ---------- Auto-Load Live Daily JSON (GitHub Pages / Vercel) ----------
+    function renderPulse(pulseArr, updatedAt) {
+      if (!Array.isArray(pulseArr) || !pulseArr.length) return;
+      const strip = document.getElementById('marketPulseStrip');
+      strip.innerHTML = `<span class="shrink-0 font-bold text-emerald-400 uppercase tracking-wider text-[10px]">LIVE (${esc(updatedAt || 'NSE')}):</span>` +
+        pulseArr.map(p => {
+          const chg = Number(p.changePct) || 0;
+          const cls = chg >= 0 ? 'text-emerald-400' : 'text-rose-400';
+          const sign = chg >= 0 ? '+' : '';
+          return `<div class="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 tabular-nums">
+            <span class="text-slate-400">${esc(p.label)}</span>
+            <span class="font-bold text-white">${esc(p.value)}</span>
+            <span class="${cls} font-semibold">${sign}${chg.toFixed(2)}%</span>
+          </div>`;
+        }).join('');
+    }
+
+    async function loadLiveMarketJson(manual = false) {
+      const badge = document.getElementById('liveSyncBadge');
+      if (!window.location.protocol.startsWith('http')) {
+        if (manual) showToast('Live auto-sync GitHub Pages / Vercel par host karne ke baad chalega.', 'info');
+        return;
+      }
+      try {
+        const res = await fetch('./data/market_data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('JSON not found');
+        const data = await res.json();
+        if (Array.isArray(data.stocks) && data.stocks.length) {
+          state.stocks = data.stocks;
+          state.isDemo = data.mode !== 'LIVE';
+        }
+        if (Array.isArray(data.news) && data.news.length) {
+          state.news = data.news;
+        }
+        if (data.updatedAt) state.updatedAt = data.updatedAt;
+        if (Array.isArray(data.pulse) && data.pulse.length) {
+          renderPulse(data.pulse, data.updatedAt);
+        }
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live • ${esc(state.updatedAt)}`;
+        fillSectors();
+        renderScanner();
+        renderNews();
+        if (manual) showToast('Latest NSE data & news refreshed!', 'success');
+      } catch (e) {
+        if (manual) showToast('Live JSON abhi available nahi hai — Sample Preview active hai.', 'info');
+      }
+    }
+
+    document.getElementById('refreshLiveBtn').addEventListener('click', () => loadLiveMarketJson(true));
+
+    // ---------- Init ----------
+    fillSectors();
+    renderScanner();
+    renderNews();
+    updateCalc();
+    updateDiscipline();
+    renderGameRound();
+    renderJournal();
+    loadLiveMarketJson(false);
+  </script>
+</body>
+</html>

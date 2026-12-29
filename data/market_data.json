@@ -1,0 +1,28 @@
+{
+  "updatedAt": "29 Dec 2026 (Initial Seed \u2014 Run GitHub Action for Live NSE)",
+  "mode": "DEMO",
+  "pulse": [
+    {
+      "label": "NIFTY 50",
+      "value": "25,390.65",
+      "changePct": 0.44
+    },
+    {
+      "label": "SENSEX",
+      "value": "82,519.50",
+      "changePct": 0.41
+    },
+    {
+      "label": "USD/INR",
+      "value": "93.50",
+      "changePct": -0.6
+    },
+    {
+      "label": "BRENT",
+      "value": "$88.60",
+      "changePct": -0.2
+    }
+  ],
+  "stocks": [],
+  "news": []
+}
