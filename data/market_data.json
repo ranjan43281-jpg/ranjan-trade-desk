@@ -1,28 +1,346 @@
 {
-  "updatedAt": "29 Dec 2026 (Initial Seed \u2014 Run GitHub Action for Live NSE)",
-  "mode": "DEMO",
+  "updatedAt": "29 Dec 2026, 10:05 AM IST",
+  "mode": "LIVE",
   "pulse": [
     {
       "label": "NIFTY 50",
-      "value": "25,390.65",
-      "changePct": 0.44
+      "value": "25,378.60",
+      "changePct": -0.05
     },
     {
       "label": "SENSEX",
-      "value": "82,519.50",
-      "changePct": 0.41
+      "value": "82,650.49",
+      "changePct": 0.16
+    },
+    {
+      "label": "BANK NIFTY",
+      "value": "63,345.30",
+      "changePct": -0.07
     },
     {
       "label": "USD/INR",
-      "value": "93.50",
-      "changePct": -0.6
+      "value": "93.66",
+      "changePct": 0.88
+    },
+    {
+      "label": "GOLD (USD)",
+      "value": "$3,624.30",
+      "changePct": -0.61
     },
     {
       "label": "BRENT",
-      "value": "$88.60",
-      "changePct": -0.2
+      "value": "$89.07",
+      "changePct": -1.91
     }
   ],
-  "stocks": [],
-  "news": []
+  "stocks": [
+    {
+      "id": "s_TVSMOTOR",
+      "symbol": "TVSMOTOR",
+      "sector": "Auto",
+      "type": "SUPPORT",
+      "setup": "55 EMA Support Bounce",
+      "cmp": 4325.0,
+      "turnoverCr": 140,
+      "volRatio": 0.4,
+      "entry": 4342.3,
+      "sl": 4166.3,
+      "target": 4729.5,
+      "rsi": 48.0
+    },
+    {
+      "id": "s_DRREDDY",
+      "symbol": "DRREDDY",
+      "sector": "Pharma",
+      "type": "SUPPORT",
+      "setup": "55 EMA Support Bounce",
+      "cmp": 1356.9,
+      "turnoverCr": 116,
+      "volRatio": 0.32,
+      "entry": 1362.3,
+      "sl": 1321.1,
+      "target": 1452.9,
+      "rsi": 48.2
+    },
+    {
+      "id": "s_BAJAJ-AUTO",
+      "symbol": "BAJAJ-AUTO",
+      "sector": "Auto",
+      "type": "SUPPORT",
+      "setup": "55 EMA Support Bounce",
+      "cmp": 10439.0,
+      "turnoverCr": 112,
+      "volRatio": 0.29,
+      "entry": 10480.8,
+      "sl": 10233.3,
+      "target": 11025.3,
+      "rsi": 49.8
+    },
+    {
+      "id": "s_ITC",
+      "symbol": "ITC",
+      "sector": "FMCG",
+      "type": "SUPPORT",
+      "setup": "55 EMA Support Bounce",
+      "cmp": 298.7,
+      "turnoverCr": 111,
+      "volRatio": 0.28,
+      "entry": 299.9,
+      "sl": 287.5,
+      "target": 327.2,
+      "rsi": 50.8
+    },
+    {
+      "id": "s_MARUTI",
+      "symbol": "MARUTI",
+      "sector": "Auto",
+      "type": "SUPPORT",
+      "setup": "55 EMA Support Bounce",
+      "cmp": 13218.0,
+      "turnoverCr": 115,
+      "volRatio": 0.26,
+      "entry": 13270.9,
+      "sl": 12942.7,
+      "target": 13992.9,
+      "rsi": 45.4
+    },
+    {
+      "id": "s_AXISBANK",
+      "symbol": "AXISBANK",
+      "sector": "Banking",
+      "type": "SUPPORT",
+      "setup": "55 EMA Support Bounce",
+      "cmp": 1404.2,
+      "turnoverCr": 100,
+      "volRatio": 0.13,
+      "entry": 1409.8,
+      "sl": 1344.8,
+      "target": 1552.8,
+      "rsi": 51.9
+    },
+    {
+      "id": "s_HEROMOTOCO",
+      "symbol": "HEROMOTOCO",
+      "sector": "Auto",
+      "type": "SUPPORT",
+      "setup": "55 EMA Support Bounce",
+      "cmp": 5277.0,
+      "turnoverCr": 54,
+      "volRatio": 0.16,
+      "entry": 5298.1,
+      "sl": 5147.6,
+      "target": 5629.2,
+      "rsi": 45.8
+    },
+    {
+      "id": "s_POWERGRID",
+      "symbol": "POWERGRID",
+      "sector": "Power",
+      "type": "SUPPORT",
+      "setup": "55 EMA Support Bounce",
+      "cmp": 268.4,
+      "turnoverCr": 34,
+      "volRatio": 0.14,
+      "entry": 269.5,
+      "sl": 261.5,
+      "target": 287.1,
+      "rsi": 53.8
+    },
+    {
+      "id": "s_TCS",
+      "symbol": "TCS",
+      "sector": "IT",
+      "type": "SUPPORT",
+      "setup": "55 EMA Support Bounce",
+      "cmp": 2488.4,
+      "turnoverCr": 75,
+      "volRatio": 0.1,
+      "entry": 2498.4,
+      "sl": 2428.0,
+      "target": 2653.3,
+      "rsi": 45.7
+    },
+    {
+      "id": "s_NTPC",
+      "symbol": "NTPC",
+      "sector": "Power",
+      "type": "SUPPORT",
+      "setup": "55 EMA Support Bounce",
+      "cmp": 317.7,
+      "turnoverCr": 29,
+      "volRatio": 0.1,
+      "entry": 319.0,
+      "sl": 311.2,
+      "target": 336.2,
+      "rsi": 47.5
+    },
+    {
+      "id": "b_DIVISLAB",
+      "symbol": "DIVISLAB",
+      "sector": "Pharma",
+      "type": "BREAKOUT",
+      "setup": "20D High Breakout",
+      "cmp": 13100.0,
+      "turnoverCr": 303,
+      "volRatio": 0.47,
+      "entry": 13139.3,
+      "sl": 12707.9,
+      "target": 14088.4,
+      "rsi": 71.4
+    },
+    {
+      "id": "b_SUNPHARMA",
+      "symbol": "SUNPHARMA",
+      "sector": "Pharma",
+      "type": "BREAKOUT",
+      "setup": "Near 20D Breakout",
+      "cmp": 2161.0,
+      "turnoverCr": 83,
+      "volRatio": 0.14,
+      "entry": 2167.5,
+      "sl": 2102.1,
+      "target": 2311.4,
+      "rsi": 72.2
+    },
+    {
+      "id": "b_BHEL",
+      "symbol": "BHEL",
+      "sector": "Capital Goods",
+      "type": "BREAKOUT",
+      "setup": "Near 20D Breakout",
+      "cmp": 455.8,
+      "turnoverCr": 50,
+      "volRatio": 0.15,
+      "entry": 457.2,
+      "sl": 439.3,
+      "target": 496.6,
+      "rsi": 61.8
+    },
+    {
+      "id": "b_EICHERMOT",
+      "symbol": "EICHERMOT",
+      "sector": "Auto",
+      "type": "BREAKOUT",
+      "setup": "Near 20D Breakout",
+      "cmp": 8472.0,
+      "turnoverCr": 45,
+      "volRatio": 0.13,
+      "entry": 8497.4,
+      "sl": 8253.3,
+      "target": 9034.4,
+      "rsi": 65.4
+    }
+  ],
+  "news": [
+    {
+      "id": "rss_1",
+      "cat": "Macro",
+      "sentiment": "Neutral",
+      "date": "Tue, 29 Dec 2026",
+      "source": "Economic Times",
+      "title": "Union Bank of India eyes $1 billion infrastructure bond sale, bankers say",
+      "summary": "Union Bank of India is preparing to raise 100 billion rupees through infrastructure bonds next month, building on a previous 70-billion-rupee issue that offered a 7.94% annual coupon. The longer-term instruments help...",
+      "takeaway": "Live RSS update — price action aur 1H/1D support-resistance confirm karke hi trade plan karein.",
+      "url": "https://economictimes.indiatimes.com/markets/bonds/union-bank-of-india-eyes-1-billion-infrastructure-bond-sale-bankers-say/articleshow/137126908.cms"
+    },
+    {
+      "id": "rss_2",
+      "cat": "Stocks",
+      "sentiment": "Neutral",
+      "date": "Tue, 29 Dec 2026",
+      "source": "Economic Times",
+      "title": "Syrma SGS Technology among 6 stocks closing above VWAP",
+      "summary": "Six Nifty500 stocks, including Syrma SGS Technology, Tenneco Clean Air India and eClerx Services, closed over 1.5% above their respective volume-weighted average prices (VWAPs) on December 28, according to StockEdge...",
+      "takeaway": "Live RSS update — price action aur 1H/1D support-resistance confirm karke hi trade plan karein.",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/syrma-sgs-technology-among-6-stocks-closing-above-vwap/slideshow/137126854.cms"
+    },
+    {
+      "id": "rss_3",
+      "cat": "Stocks",
+      "sentiment": "Bullish",
+      "date": "Tue, 29 Dec 2026",
+      "source": "Economic Times",
+      "title": "Positive Breakout: These 4 stocks closed above their 200-DMAs",
+      "summary": "Four Nifty500 stocks, including Yes Bank, eClerx Services, PG Electroplast and Emami, gained over 1.5% and closed above their respective 200-day moving averages on December 28, according to StockEdge's technical scan...",
+      "takeaway": "Live RSS update — price action aur 1H/1D support-resistance confirm karke hi trade plan karein.",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/positive-breakout-these-4-stocks-closed-above-their-200-dmas/slideshow/137126281.cms"
+    },
+    {
+      "id": "rss_4",
+      "cat": "Macro",
+      "sentiment": "Bullish",
+      "date": "Tue, 29 Dec 2026",
+      "source": "Economic Times",
+      "title": "Gold inches higher as investors await Fed minutes for rate clues",
+      "summary": "Gold climbed on Tuesday as investors looked ahead to the Federal Reserve’s latest meeting minutes. Spot bullion touched $3,601.08 an ounce, and February US futures traded at $3,614.40. Despite the rise, gold remained...",
+      "takeaway": "Live RSS update — price action aur 1H/1D support-resistance confirm karke hi trade plan karein.",
+      "url": "https://economictimes.indiatimes.com/markets/commodities/news/gold-inches-higher-as-investors-await-fed-minutes-for-rate-clues/articleshow/137125640.cms"
+    },
+    {
+      "id": "rss_5",
+      "cat": "Market",
+      "sentiment": "Neutral",
+      "date": "Tue, 29 Dec 2026",
+      "source": "Economic Times",
+      "title": "Dollar stands strong as strikes on Cuba lift safe-haven demand, yen lingers",
+      "summary": "The dollar remained near a 21-month high as strikes in Cuba and ongoing conflicts bolstered demand. The yen hovered around 162.58 per dollar after touching 162.91 on Monday, with officials monitoring moves. Investors...",
+      "takeaway": "Live RSS update — price action aur 1H/1D support-resistance confirm karke hi trade plan karein.",
+      "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-stands-strong-as-strikes-on-cuba-lift-safe-haven-demand-yen-lingers/articleshow/137125621.cms"
+    },
+    {
+      "id": "rss_6",
+      "cat": "Market",
+      "sentiment": "Bullish",
+      "date": "Tue, 29 Dec 2026",
+      "source": "Economic Times",
+      "title": "Oil edges up as Hormuz attacks stoke supply concern",
+      "summary": "Oil prices edged higher in Asian trading as attacks on shipping in the Strait of Hormuz kept fears of Gulf supply disruptions alive. Brent reached $90.56 a barrel, while WTI rose to $80.33 after Monday's drop....",
+      "takeaway": "Live RSS update — price action aur 1H/1D support-resistance confirm karke hi trade plan karein.",
+      "url": "https://economictimes.indiatimes.com/markets/commodities/news/oil-edges-up-as-hormuz-attacks-stoke-supply-concern/articleshow/137125600.cms"
+    },
+    {
+      "id": "rss_7",
+      "cat": "Stocks",
+      "sentiment": "Neutral",
+      "date": "Tue, 29 Dec 2026",
+      "source": "Economic Times",
+      "title": "Stock Market Live Updates: Sensex trades choppy, Nifty above 25,350; HUL, BEL slip 1% each",
+      "summary": "Tap link or check market update for full details.",
+      "takeaway": "Live RSS update — price action aur 1H/1D support-resistance confirm karke hi trade plan karein.",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tata-motors-ola-electric-share-price-29-december-2026/liveblog/137125332.cms"
+    },
+    {
+      "id": "rss_8",
+      "cat": "Stocks",
+      "sentiment": "Bullish",
+      "date": "Tue, 29 Dec 2026",
+      "source": "Economic Times",
+      "title": "Global Market Today: Asian shares gain on hopes Cuba tensions will be brief",
+      "summary": "Asian stocks rose modestly after Cuba refrained from retaliating to a US strike, calming immediate fears. Technology shares stayed cautious as Donald Trump supported legislation limiting China’s access to advanced AI...",
+      "takeaway": "Live RSS update — price action aur 1H/1D support-resistance confirm karke hi trade plan karein.",
+      "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-shares-gain-on-hopes-cuba-tensions-will-be-brief/articleshow/137124973.cms"
+    },
+    {
+      "id": "rss_9",
+      "cat": "Stocks",
+      "sentiment": "Bullish",
+      "date": "Tue, 29 Dec 2026",
+      "source": "Livemint",
+      "title": "US stock market today: Xerox share price jumps 35% despite Wall Street sell-off; rises 220% in 7 sessions",
+      "summary": "US stock market today: Xerox share price today opened with an upside gap at $1.39 per stock and finished at $1.77 per share, recording over 35% rise against previous close of $1.31 per share",
+      "takeaway": "Live RSS update — price action aur 1H/1D support-resistance confirm karke hi trade plan karein.",
+      "url": "https://www.livemint.com/market/stock-market-news/us-stock-market-today-xerox-share-price-jumps-35-despite-wall-street-sell-off-rises-220-in-7-sessions-11798514908415.html"
+    },
+    {
+      "id": "rss_10",
+      "cat": "Stocks",
+      "sentiment": "Neutral",
+      "date": "Tue, 29 Dec 2026",
+      "source": "Livemint",
+      "title": "NSE F&O stocks list: Tata Motors, Meesho, Ola among 7 stocks to enter futures and options segment from Jan 27 - List",
+      "summary": "NSE F&amp;O stocks list: Tata Motors, Meesho and Ola Electric are among seven stocks set to enter the NSE’s F&amp;O segment from January 27, 2027. The exchange has also announced the exclusion of NBCC from the...",
+      "takeaway": "Live RSS update — price action aur 1H/1D support-resistance confirm karke hi trade plan karein.",
+      "url": "https://www.livemint.com/market/stock-market-news/nse-f-o-stocks-list-tata-motors-meesho-ola-electric-among-7-stocks-to-enter-futures-and-options-segment-from-jan-11798514742366.html"
+    }
+  ]
 }
